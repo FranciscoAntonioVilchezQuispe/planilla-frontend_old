@@ -1,0 +1,49 @@
+<div class="cargo-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Editar Cargo' : 'Nuevo Cargo' }}</h2>
+    <button class="btn btn-outline" (click)="onCancel()">
+      ← Volver
+    </button>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="cargoForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" formControlName="nombre" class="form-control"
+            [class.error]="getFieldError('nombre')" placeholder="Ingrese el nombre del cargo" />
+          <span class="error-message" *ngIf="getFieldError('nombre')">
+            {{ getFieldError('nombre') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="estado">Estado *</label>
+          <select id="estado" formControlName="estado" class="form-control" 
+          [class.error]="getFieldError('estado')"
+          [disabled]="isdisabled">
+            <option value="" disabled>Seleccione un estado</option>
+            <option *ngFor="let option of estadoOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+          <span class="error-message" *ngIf="getFieldError('estado')">
+            {{ getFieldError('estado') }}
+          </span>
+        </div>
+      </div>
+
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" (click)="onCancel()" [disabled]="isLoading">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="cargoForm.invalid || isLoading">
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="cargo-detail-container">
+  <div class="detail-header">
+    <button class="btn btn-outline back-btn" (click)="goBack()">
+      ← Volver a la lista
+    </button>
+    <div class="header-actions">
+      <button class="btn btn-warning" (click)="editCargo()" >
+        ✏️ Editar
+      </button>
+      <!-- <button 
+        class="btn"
+        [ngClass]="cargo.activo ? 'btn-danger' : 'btn-success'"
+        (click)="toggleEstado()"
+        
+      >
+        {{ cargo.activo ? '🔒 Desactivar' : '🔓 Activar' }}
+      </button> -->
+    </div>
+  </div>
+
+  <div class="detail-card"  >
+    <div class="card-header">
+      <div class="cargo-title">
+        <h1>{{ cargo.nombre }}</h1>
+        <span class="status-badge" [ngClass]="getEstadoClass()">
+          {{ getEstadoBadgeText() }}
+        </span>
+      </div>
+    </div>
+
+    <div class="card-content">
+      <div class="info-grid">
+        <div class="info-item">
+          <label>ID del Cargo:</label>
+          <span class="info-value">{{ cargo.idCargo }}</span>
+        </div>
+
+        <!-- <div class="info-item">
+          <label>Nombre:</label>
+          <span class="info-value">{{ cargo.nombre }}</span>
+        </div> -->
+
+        <div class="info-item">
+          <label>Estado:</label>
+          <span class="info-value">
+            <span class="status-badge" [ngClass]="getEstadoClass()">
+              {{ getEstadoBadgeText() }}
+            </span>
+          </span>
+        </div>
+        <div class="info-item">
+          <label>Fecha de Creación:</label>
+          <span class="info-value">
+            {{ cargo.fecCreacion | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+        </div>
+
+        <div class="info-item" >
+          <label>Última Modificación:</label>
+          <span class="info-value">
+            {{ cargo.fecUltimaModificacion | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="footer-info">
+        <small class="text-muted">
+          Información del cargo en el sistema de planillas
+        </small>
+      </div>
+    </div>
+  </div>
+
+</div>
